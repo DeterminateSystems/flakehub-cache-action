@@ -56,6 +56,7 @@ def make_inputs_table(inputs):
 #
 
 keep_inputs = [
+    "debug-log-file",
     "use-gha-cache",
     # Advanced run-time environment options
     "flakehub-flake-name",
