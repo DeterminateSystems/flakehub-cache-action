@@ -6,6 +6,10 @@
         "color": "rainbow"
     },
     "inputs": {
+        "debug-log-file": {
+            "description": "Trace log used when GitHub Actions debug logging is enabled. Leave unset to use the binary's default.",
+            "required": false
+        },
         "use-gha-cache": {
             "description": "Whether to upload build results to the Github Actions cache.\nSet to \"no-preference\" or null to have the GitHub Actions cache turn on if it is available, and FlakeHub Cache is not available (default).\nSet to \"enabled\" or true to explicitly request the GitHub Actions Cache.\nSet to \"disabled\" or false to explicitly disable the GitHub Actions Cache.\n",
             "default": null,
@@ -52,7 +56,7 @@
         "source-revision": {
             "description": "The revision of `nix-magic-nix-cache` to use. Conflicts with all other `source-*` options.",
             "required": false,
-            "default": "1032930d14d9e22bb46484597401b9bd325f63c7"
+            "default": "1f3a8ad673621f30963977809020aee445c40043"
         },
         "source-tag": {
             "description": "The tag of `magic-nix-cache` to use. Conflicts with all other `source-*` options.",
@@ -88,8 +92,9 @@
         "using": "composite",
         "steps": [
             {
-                "uses": "DeterminateSystems/magic-nix-cache-action@8941f279e15828abcd2fc8fbb7cd282ab00972a7",
+                "uses": "DeterminateSystems/magic-nix-cache-action@3ce808c4616337d56ef5ce6c762be0aff8eeb5d9",
                 "with": {
+                    "debug-log-file": "${{ inputs.debug-log-file }}",
                     "use-gha-cache": "${{ inputs.use-gha-cache }}",
                     "flakehub-flake-name": "${{ inputs.flakehub-flake-name }}",
                     "diff-store": "${{ inputs.diff-store }}",

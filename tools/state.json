@@ -1,6 +1,6 @@
 {
-  "upstream_action_revision": "8941f279e15828abcd2fc8fbb7cd282ab00972a7",
+  "upstream_action_revision": "3ce808c4616337d56ef5ce6c762be0aff8eeb5d9",
   "self_version": "v3.24.5",
-  "binary_revision": "1032930d14d9e22bb46484597401b9bd325f63c7",
+  "binary_revision": "1f3a8ad673621f30963977809020aee445c40043",
   "checkout_action_tag": "v7.0.1"
 }
